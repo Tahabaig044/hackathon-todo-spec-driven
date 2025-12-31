@@ -1,115 +1,158 @@
-# Todo Spec-Driven Application
+# Todo Application
 
-A spec-driven todo application built for Panaversity Hackathon II. This project follows a specification-driven development approach where specifications drive the implementation.
+A console-based Todo application that allows users to manage their tasks through an interactive command-line interface. The application supports basic CRUD operations for todo items stored in memory.
 
-## Project Structure
+## Features
 
-```
-todo-spec-driven/
-├── src/                    # Source code implementation
-│   ├── components/         # UI components (if applicable)
-│   ├── controllers/        # API controllers
-│   ├── models/             # Data models
-│   ├── routes/             # API routes
-│   ├── services/           # Business logic services
-│   └── utils/              # Utility functions
-├── specs/                  # Specifications and requirements
-│   ├── unit/               # Unit test specifications
-│   ├── integration/        # Integration test specifications
-│   └── e2e/                # End-to-end test specifications
-├── tests/                  # Actual test implementations
-│   ├── unit/               # Unit tests
-│   ├── integration/        # Integration tests
-│   └── e2e/                # End-to-end tests
-├── config/                 # Configuration files
-├── docs/                   # Documentation
-└── utils/                  # Project utilities
-```
+- Add, view, update, delete, and mark tasks as complete/incomplete
+- In-memory storage (no persistence)
+- Command-line interface
+- Task filtering by completion status
 
-## Spec-Driven Development Approach
+## Prerequisites
 
-This project implements a spec-driven development approach:
+- Python 3.13+
 
-1. **Specifications First**: Requirements and API contracts are defined first in the `specs/` directory
-2. **Implementation Driven**: Code is written to satisfy the specifications
-3. **Test Verification**: Tests verify that implementation matches specifications
+## Installation
 
-## Getting Started
+1. Clone or download the repository
+2. Navigate to the project directory
 
-### Prerequisites
+## Usage
 
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-### Running the Application
+Run the application:
 
 ```bash
-# Development mode
-npm run dev
-
-# Build for production
-npm run build
-
-# Run tests
-npm test
+python src/main.py
 ```
 
-## API Endpoints
+## Available Commands
 
-The application provides the following API endpoints:
+### Add a Task
+```
+add "title" ["description"]
+```
+Add a new task with a required title and optional description.
 
-- `GET /api/todos` - Retrieve all todos
-- `POST /api/todos` - Create a new todo
-- `GET /api/todos/:id` - Retrieve a specific todo
-- `PUT /api/todos/:id` - Update a specific todo
-- `PATCH /api/todos/:id/complete` - Mark a todo as completed
-- `DELETE /api/todos/:id` - Delete a specific todo
-- `GET /health` - Health check endpoint
+Example:
+```
+add "Buy groceries" "Milk, bread, eggs"
+```
 
-## Panaversity Hackathon II Guidelines
+### List Tasks
+```
+list
+```
+List all tasks with their ID, title, description, and status.
 
-This project follows the Panaversity Hackathon II guidelines:
+### List Completed Tasks
+```
+list completed
+```
+List only completed tasks.
 
-- Spec-driven development approach
-- Clean architecture
-- Comprehensive testing
-- Proper documentation
-- Well-structured code
+### List Pending Tasks
+```
+list pending
+```
+List only pending tasks.
 
-## Configuration
+### Update a Task
+```
+update <id> "new_title" ["new_description"]
+```
+Update the title and/or description of an existing task.
 
-Environment variables can be configured in the `.env` file:
+Example:
+```
+update 1 "Updated title" "Updated description"
+```
 
-- `NODE_ENV` - Node environment (development, production)
-- `PORT` - Server port (default: 3000)
-- `DATABASE_URL` - Database connection string
+### Mark Task as Complete
+```
+complete <id>
+```
+Mark a task as complete.
 
-## Scripts
+Example:
+```
+complete 1
+```
 
-- `npm start` - Start the production server
-- `npm run dev` - Start the development server with hot reloading
-- `npm run build` - Compile TypeScript to JavaScript
-- `npm test` - Run tests
-- `npm run test:watch` - Run tests in watch mode
-- `npm run test:coverage` - Run tests with coverage report
-- `npm run lint` - Lint the code
-- `npm run lint:fix` - Fix linting issues automatically
+### Mark Task as Incomplete
+```
+incomplete <id>
+```
+Mark a completed task as incomplete.
 
-## Contributing
+Example:
+```
+incomplete 1
+```
 
-1. Define specifications in the `specs/` directory
-2. Implement code to satisfy the specifications
-3. Write tests to verify the implementation
-4. Submit a pull request
+### Delete a Task
+```
+delete <id>
+```
+Remove a task from the system.
 
-## License
+Example:
+```
+delete 1
+```
 
-This project is licensed under the MIT License.
+### Help
+```
+help
+```
+Show available commands and their usage.
+
+### Quit
+```
+quit
+```
+Exit the application.
+
+## Example Workflow
+
+```
+Welcome to the Todo Application!
+Type 'help' for available commands.
+
+> add "Complete project proposal" "Finish the project proposal document"
+Task added with ID: 1
+
+> add "Buy groceries"
+Task added with ID: 2
+
+> list
+ID  Title                    Description                    Status
+--  -----                    -----------                    ------
+1   Complete project proposal  Finish the project proposal document  Pending
+2   Buy groceries                                         Pending
+
+> complete 1
+Task 1 marked as complete
+
+> list
+ID  Title                    Description                    Status
+--  -----                    -----------                    ------
+1   Complete project proposal  Finish the project proposal document  Complete
+2   Buy groceries                                         Pending
+
+> list completed
+ID  Title                    Description                    Status
+--  -----                    -----------                    ------
+1   Complete project proposal  Finish the project proposal document  Complete
+
+> quit
+Goodbye!
+```
+
+## Architecture
+
+The application follows a clean architecture pattern:
+
+- **CLI Layer**: Handles user input/output and command processing
+- **Service Layer**: Contains business logic and validation
+- **Data Layer**: Manages task data structure and in-memory storage
